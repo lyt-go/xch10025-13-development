@@ -13,7 +13,7 @@ class HabitatSurveyService(BaseModuleService):
     LIST_FIELDS = ["调查区域", "植被类型", "水源距离", "人为干扰", "食物丰富度", "调查人", "调查日期", "备注说明"]
     REQUIRED_FIELDS = ["调查区域", "植被类型", "水源距离"]
     STATUS_ORDER = ["待调查", "调查中", "已报告", "需复查"]
-    ACTION_RULES = {"开始调查": "调查中", "提交报告": "已报告", "申请复查": "需复查"}
+    ACTION_RULES = {"开始调查": "调查中", "提交报告": "已报告", "申请复查": "需复查", "完成复查": "已报告"}
     NEGATIVE_ACTIONS = []
 
     def _run_action(self, entry_id: int, action: str):
@@ -32,6 +32,12 @@ class HabitatSurveyService(BaseModuleService):
                 return None, "请先填写调查日期"
             if str(entry.get("食物丰富度", "")) == "极低":
                 entry["abnormal"] = True
+
+        if action == "完成复查":
+            if entry.get("status") != "需复查":
+                return None, "只有处于「需复查」的栖息地调查才能完成复查"
+            entry["abnormal"] = False
+            entry["备注说明"] = str(entry.get("备注说明", "")) + "（复查完成：样线已复核，恢复为有效栖息地依据）"
 
         if action == "提交报告":
             try:

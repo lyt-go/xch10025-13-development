@@ -28,6 +28,20 @@
       </template>
     </div>
 
+    <!-- 样带成组确认 / 区域审核入口 -->
+    <div v-if="moduleKey === 'population_census'" class="link-nav">
+      <span class="link-nav-label">样带工作流：</span>
+      <a href="#/census-transect" class="link-tag" data-testid="open-census-workflow">
+        样带成组确认（按栖息地复查状态核算可用样带）
+      </a>
+    </div>
+    <div v-if="moduleKey === 'annual_summary'" class="link-nav">
+      <span class="link-nav-label">区域审核：</span>
+      <a href="#/annual-region-review" class="link-tag" data-testid="open-annual-review">
+        打开区域样带审核与追核回执
+      </a>
+    </div>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -160,7 +174,7 @@ const {
   createValues, createWarnings, expandedRow, currentRole, canCreate, crossRefs,
   stats, statusSummary, getRowRefs, toggleRowRefs, getAvailableActions,
   isWarnAction, isActionDisabled, onFieldChange, resetFilters, exportRows,
-  openCreate, submitCreate, runAction,
+  openCreate, submitCreate, runAction, reload,
 } = useWorkbench(() => props.moduleKey)
 </script>
 

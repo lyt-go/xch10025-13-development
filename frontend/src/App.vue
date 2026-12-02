@@ -49,6 +49,7 @@ const navItems = [
   { label: "行为观测", path: "/behavior_observe" },
   { label: "栖息地调查", path: "/habitat_survey" },
   { label: "种群普查", path: "/population_census" },
+  { label: "样带成组确认", path: "/census-transect" },
   { label: "迁徙路线", path: "/migration_track" },
   { label: "救护记录", path: "/rescue_record" },
   { label: "遗传样本", path: "/genetic_sample" },
@@ -60,6 +61,7 @@ const navItems = [
   { label: "公众宣教", path: "/public_education" },
   { label: "合作项目", path: "/cooperation_project" },
   { label: "数据分析", path: "/data_analysis" },
+  { label: "区域样带审核", path: "/annual-region-review" },
   { label: "年度总结", path: "/annual_summary" },
 ]
 </script>
